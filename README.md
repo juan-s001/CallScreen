@@ -1,3 +1,5 @@
+[![CI](https://github.com/juan-s001/CallScreen/actions/workflows/ci.yml/badge.svg)](https://github.com/juan-s001/CallScreen/actions/workflows/ci.yml)
+
 # CallScreen — AI agent security gateway for LLM tool use
 
 > Python, stdlib-only policy gateway for LLM tool use, focused on
