@@ -3,18 +3,17 @@
 All notable changes to Doorkeeper will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased] — 2026-12-01
+## [0.3.1] — 2026-12-01
 
-- Renamed CallScreen to Doorkeeper, via FortGate and Fortify
-  earlier the same day. Package `callscreen` is now `doorkeeper`,
-  repo is `github.com/juan-s001/Doorkeeper`, install is
-  `pip install doorkeeper`. AgentFort (Dec 1 design doc) is merged
-  in as the assessment layer, not a second company: Assess,
-  Enforce, Verify. See `DOORKEEPER_MERGE.md`. AgentFort was not
-  used as the name because `agentfort` is already taken on PyPI
-  by a scanner in the same space. Note: Doorkeeper is also a
-  well-known Ruby OAuth gem; check before public launch. Fortify
-  was rejected for the stronger OpenText Fortify SAST conflict.
+- Author unified to `juan` everywhere: `pyproject.toml` author is
+  now `juan`, matching `LICENSE` ("Copyright (c) 2026 juan").
+  PyPI metadata for 0.3.0 still says "John" and cannot be changed
+  for that version; 0.3.1 corrects it.
+- Removed `DOORKEEPER_MERGE.md` from the repo. It was an internal
+  naming memo, not user documentation. A copy is kept outside the
+  repo by the maintainer.
+- README split into a short README plus `docs/`. See below.
+- README now links to PyPI (`pip install doorkeeper`).
 
 ## [0.3.0] — 2026-11-30
 
@@ -22,6 +21,10 @@ Version 0.3.0 as declared in `pyproject.toml`. This is the first
 release with a changelog, CI, and framework integrations. It is
 still a local-first, stdlib-only library: `dependencies = []` in
 `pyproject.toml`, Python >= 3.10.
+
+- Renamed CallScreen to Doorkeeper. Package `callscreen` is now
+  `doorkeeper`, repo is `github.com/juan-s001/Doorkeeper`, install
+  is `pip install doorkeeper`.
 
 ### Added
 
@@ -127,8 +130,7 @@ version, not a list of only the newest files.
 - History still contains the author's personal email on older
   commits (see README / release checklist). New commits use the
   GitHub noreply address; history was deliberately not rewritten.
-- `pyproject.toml` project URLs were updated in this rename from
-  `github.com/Juan-Smith000/CallScreen` to
+- `pyproject.toml` project URLs were updated in this rename to
   `github.com/juan-s001/Doorkeeper`. The package name is now lowercase
   `doorkeeper` (renamed from `callscreen` on 2026-12-01).
 - `pyproject.toml` now lists `packages = ["doorkeeper",

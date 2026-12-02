@@ -299,11 +299,11 @@ Verdict: the Doorkeeper thesis holds, and gets stronger.
 - **Native depth still pays:** Microsoft (C/C++/Rust, fuzzing,
   reverse engineering, OS internals), Tesla (Rust/C++/Go), SpaceX
   (crypto, TPM/HSM, secure boot). Python alone does not win those
-  roles — John's existing C++ depth is the bridge, and a Go/Rust
+  roles — juan's existing C++ depth is the bridge, and a Go/Rust
   port of the guard core is a credible later proof point, not a
   day-one requirement.
 - **What NOT to chase:** CrowdStrike/Palo Alto detection and SOAR
-  work is real demand, but it is the detection/response lane John
+  work is real demand, but it is the detection/response lane juan
   already ruled out. Telemetry skill transfers; the job family does
   not need to be chased. Coinbase crypto/smart-contract depth is
   similarly niche — interesting, but not a reason to pivot.
