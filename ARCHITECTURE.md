@@ -1,9 +1,9 @@
-# CallScreen — Architecture & Data Flow
+# Doorkeeper — Architecture & Data Flow
 
-> Formerly **Agent Guard**. Renamed to CallScreen Nov 16, 2026. This doc
+> Formerly **CallScreen** (and Agent Guard before that). Renamed to Doorkeeper Dec 1, 2026. This doc
 > describes the system as built (v0.3.0, 57 tests, verified Nov 2026).
 
-CallScreen is a **policy gateway for LLM tool use**: a small, local-first,
+Doorkeeper is a **policy gateway for LLM tool use**: a small, local-first,
 Python-stdlib-only process that sits between an AI agent and its tools and
 returns one of three decisions for every tool call — `ALLOW`, `BLOCK`, or
 `NEEDS_APPROVAL` — with an audit trail for every decision. The core has zero
@@ -33,7 +33,7 @@ flowchart TD
         ToolOut["Tool outputs<br/>files, DB rows, API responses"]
     end
 
-    subgraph Local ["CallScreen — single process, local-first, stdlib only"]
+    subgraph Local ["Doorkeeper — single process, local-first, stdlib only"]
         Server["HTTP server<br/>ThreadingHTTPServer<br/>POST /tool, GET /health, /admin/*"]
         Guard["Guard — decision engine<br/>RLock around handle / approve / reject"]
         Policy["Policy model<br/>allowlist, rate limit, hosts,<br/>tables, tenant, expiry"]
@@ -80,16 +80,16 @@ flowchart TD
 
 | File | Responsibility |
 |---|---|
-| `callscreen/server.py` | `ThreadingHTTPServer`. `POST /tool`, `GET /health`, `/admin/*` (UI, policies, stats, templates, approvals, reload). `MAX_BODY_SIZE = 1_000_000` (413 over). Admin: `ADMIN_KEY` via `hmac.compare_digest`, else loopback only, else 403. Env: `HOST`, `PORT`, `ADMIN_KEY`, `POLICIES_PATH`, `AUDIT_BACKEND`, `AUDIT_PATH`, `REAL_TOOLS`, `APPROVALS_PATH`, `GENERIC_TOOL_REASONS`. |
-| `callscreen/guard.py` | Decision engine. `handle()` → `_handle_locked()` under a coarse `RLock`. Auth, expiry, rate limits, allowlist, arg validation, destructive-SQL routing, `_execute_and_scan()`, `approve()` / `reject()`, `list_approvals()`, policy CRUD. |
-| `callscreen/policy.py` | `Policy` dataclass + `load_policies` / `save_policies` + `from_dict` validation. Fields: agent key/id, `allowed_tools`, `rate_limit_per_minute` (1–1000), `requires_approval_for_high_risk`, `allowed_hosts`, `sandbox_root`, `allowed_tables` (empty = no restriction), `tenant_id` (default `default`), `expires_at` (epoch or `None`). |
-| `callscreen/scanner.py` | Output scanning. `_normalise` (NFKC, zero-width/punct stripped, leetspeak, base64 decoded once), `_is_injection`, `scan_output` → BLOCK on injection, redact secrets/PII. Deterministic regex, auditable reason. |
-| `callscreen/tools.py` | Mock executor (default). Sandboxed fixtures, incl. planted injection/PII/secret strings for scanner tests. |
-| `callscreen/real_tools.py` | Real executor, opt-in (`REAL_TOOLS=1`). `read_file` (sandbox, 100 KB cap), `run_command` (`ls`/`echo` only, no shell, 5s timeout), `query_db` (real SQLite demo DB, `findings` + `users`, single statement), `call_api` (real HTTPS with SSRF checks — see §4). |
-| `callscreen/audit.py` | `AuditLog` (JSONL, default `audit.jsonl`), `SqliteAuditLog`, `make_audit_sink()`. Every decision appended: agent, tool, decision, reason, tenant. |
-| `callscreen/templates.py` | 7 policy templates (safest first: `lockdown`, `research-readonly`, `data-analyst`, `support-api`, `ci-compliance`, `ops-limited`, `sandbox-developer`). |
-| `callscreen/manage.py` | CLI: `python3 -m callscreen.manage` (add/list/edit policies, incl. `--template`). |
-| `callscreen/fuzz.py` | Fuzzer: invariants are never crash, valid decisions only, destructive SQL / outside-sandbox / unknown tool never ALLOW, output secrets never leak. |
+| `doorkeeper/server.py` | `ThreadingHTTPServer`. `POST /tool`, `GET /health`, `/admin/*` (UI, policies, stats, templates, approvals, reload). `MAX_BODY_SIZE = 1_000_000` (413 over). Admin: `ADMIN_KEY` via `hmac.compare_digest`, else loopback only, else 403. Env: `HOST`, `PORT`, `ADMIN_KEY`, `POLICIES_PATH`, `AUDIT_BACKEND`, `AUDIT_PATH`, `REAL_TOOLS`, `APPROVALS_PATH`, `GENERIC_TOOL_REASONS`. |
+| `doorkeeper/guard.py` | Decision engine. `handle()` → `_handle_locked()` under a coarse `RLock`. Auth, expiry, rate limits, allowlist, arg validation, destructive-SQL routing, `_execute_and_scan()`, `approve()` / `reject()`, `list_approvals()`, policy CRUD. |
+| `doorkeeper/policy.py` | `Policy` dataclass + `load_policies` / `save_policies` + `from_dict` validation. Fields: agent key/id, `allowed_tools`, `rate_limit_per_minute` (1–1000), `requires_approval_for_high_risk`, `allowed_hosts`, `sandbox_root`, `allowed_tables` (empty = no restriction), `tenant_id` (default `default`), `expires_at` (epoch or `None`). |
+| `doorkeeper/scanner.py` | Output scanning. `_normalise` (NFKC, zero-width/punct stripped, leetspeak, base64 decoded once), `_is_injection`, `scan_output` → BLOCK on injection, redact secrets/PII. Deterministic regex, auditable reason. |
+| `doorkeeper/tools.py` | Mock executor (default). Sandboxed fixtures, incl. planted injection/PII/secret strings for scanner tests. |
+| `doorkeeper/real_tools.py` | Real executor, opt-in (`REAL_TOOLS=1`). `read_file` (sandbox, 100 KB cap), `run_command` (`ls`/`echo` only, no shell, 5s timeout), `query_db` (real SQLite demo DB, `findings` + `users`, single statement), `call_api` (real HTTPS with SSRF checks — see §4). |
+| `doorkeeper/audit.py` | `AuditLog` (JSONL, default `audit.jsonl`), `SqliteAuditLog`, `make_audit_sink()`. Every decision appended: agent, tool, decision, reason, tenant. |
+| `doorkeeper/templates.py` | 7 policy templates (safest first: `lockdown`, `research-readonly`, `data-analyst`, `support-api`, `ci-compliance`, `ops-limited`, `sandbox-developer`). |
+| `doorkeeper/manage.py` | CLI: `python3 -m doorkeeper.manage` (add/list/edit policies, incl. `--template`). |
+| `doorkeeper/fuzz.py` | Fuzzer: invariants are never crash, valid decisions only, destructive SQL / outside-sandbox / unknown tool never ALLOW, output secrets never leak. |
 | `eval/scanner_eval.py` | Scanner eval. Core corpus 20 benign / 12 injection = 0 FP / 0 FN. Hard corpus 12 benign / 17 injection = 2 FP / 12 FN. Core gates CI; hard is reported, not gated. |
 | `eval/scenarios.json`, `simulation.py` | 17-scene end-to-end simulation (7 ALLOW, 8 BLOCK, 2 NEEDS_APPROVAL). |
 
@@ -120,7 +120,7 @@ data sources the guard does not trust.
 
 ```mermaid
 flowchart LR
-    Agent[/"LLM agent<br/>(external)"/] -->|"1. {tool, args}<br/>+ agent key"| CS["CallScreen<br/>0 — policy gateway"]
+    Agent[/"LLM agent<br/>(external)"/] -->|"1. {tool, args}<br/>+ agent key"| CS["Doorkeeper<br/>0 — policy gateway"]
     CS -->|"2. ALLOW + scanned output<br/>BLOCK + reason<br/>NEEDS_APPROVAL + approval id"| Agent
     Op[/"Operator<br/>(admin)"/] -->|"3. manage policies,<br/>templates, approvals"| CS
     CS -->|"4. stats, audit,<br/>approval state"| Op

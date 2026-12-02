@@ -1,4 +1,4 @@
-# CallScreen — Design Doc
+# Doorkeeper — Design Doc
 
 ## V2 update (2026-10-29) — read this first
 
@@ -6,7 +6,7 @@ This doc was written for V1. The following V1 non-goals are now
 partially superseded, and the rest of the doc should be read with
 this section in mind:
 
-- **Real tools exist now, opt-in.** `callscreen/real_tools.py`
+- **Real tools exist now, opt-in.** `doorkeeper/real_tools.py`
   (`REAL_TOOLS=1`) reads real sandbox files, runs `ls`/`echo`
   with no shell, and queries a real SQLite demo DB. The mock
   executor is still the default. `call_api` is still mocked on
@@ -33,7 +33,7 @@ this section in mind:
 
 ## Classifier update (2026-11-16) — read this second
 
-The roadmap classifier is now built (`callscreen/classifier.py`,
+The roadmap classifier is now built (`doorkeeper/classifier.py`,
 opt-in via `Guard(scanner="classifier")` or `SCANNER=classifier`).
 Multinomial Naive Bayes, pure Python, stdlib only, trained on 89
 hand-written sentences that contain zero eval sentences. Held-out
@@ -76,7 +76,7 @@ can instruct the agent, a *benign-looking tool call* can exfiltrate or
 destroy, and nobody can answer afterwards: who did what, under whose
 authority, and was it blocked for a good reason?
 
-CallScreen is the control plane in front of agent tool use.
+Doorkeeper is the control plane in front of agent tool use.
 
 ## 2. Goal / Non-goals
 
@@ -118,7 +118,7 @@ rows, external egress, and the audit log itself (tamper-evidence is V2).
 ## 4. Architecture
 
 ```
-Agent ──(X-Agent-Key)──> CallScreen ──> Tool (mock, sandboxed)
+Agent ──(X-Agent-Key)──> Doorkeeper ──> Tool (mock, sandboxed)
                               │
                               ├─ Policy: who may use which tool, at what rate
                               ├─ Validators: args, paths, SQL, URLs, commands
@@ -192,14 +192,14 @@ positives down to 9 true ones — signal vs. noise, measured.
 
 ## 7. What V1 implements (this repo)
 
-- `callscreen/policy.py` — policy dataclass + loading.
-- `callscreen/guard.py` — the decision engine: auth, rate limit,
+- `doorkeeper/policy.py` — policy dataclass + loading.
+- `doorkeeper/guard.py` — the decision engine: auth, rate limit,
   allowlist, argument validation, approval routing, fail-closed defaults.
-- `callscreen/scanner.py` — output scanning: injection phrases,
+- `doorkeeper/scanner.py` — output scanning: injection phrases,
   secret patterns, PII patterns, redaction.
-- `callscreen/tools.py` — sandboxed mock tools.
-- `callscreen/audit.py` — JSONL audit log + stats from the log.
-- `callscreen/server.py` — stdlib HTTP server, `POST /tool` only.
+- `doorkeeper/tools.py` — sandboxed mock tools.
+- `doorkeeper/audit.py` — JSONL audit log + stats from the log.
+- `doorkeeper/server.py` — stdlib HTTP server, `POST /tool` only.
   No external dependencies, so it runs anywhere Python 3.12 does.
 - `tests/` — unit tests for guard, scanner, rate limiter, and the full
   eval scenario suite.
@@ -208,7 +208,7 @@ positives down to 9 true ones — signal vs. noise, measured.
 Run it:
 ```sh
 python3 -m unittest discover -s tests -v
-python3 -m callscreen.server   # POST {"tool": "read_file", "args": {...}} to :8080/tool
+python3 -m doorkeeper.server   # POST {"tool": "read_file", "args": {...}} to :8080/tool
 ```
 
 ## 8. Tradeoffs, stated honestly
@@ -242,7 +242,7 @@ python3 -m callscreen.server   # POST {"tool": "read_file", "args": {...}} to :8
 ## 10. Resume bullet + interview talking points
 
 Resume bullet (once V1 is green):
-> Built CallScreen, a policy gateway for AI agent tool use (Python):
+> Built Doorkeeper, a policy gateway for AI agent tool use (Python):
 > per-agent allowlists, rate limits, and argument validation plus
 > output scanning for indirect prompt injection and secrets; every
 > decision audited to JSONL with a regression eval suite proving
@@ -265,7 +265,7 @@ Checked 15 more companies beyond the original nine: Meta, Microsoft,
 Palantir, Cloudflare, CrowdStrike, Databricks, Salesforce, Tesla,
 Palo Alto Networks, SpaceX, Oracle, Adobe, ServiceNow, Uber, Coinbase.
 
-Verdict: the CallScreen thesis holds, and gets stronger.
+Verdict: the Doorkeeper thesis holds, and gets stronger.
 
 - **Agents as defenders, not just threats:** Uber is hiring for
   AI-driven vulnerability scanning and *agent-based discovery* across
@@ -275,7 +275,7 @@ Verdict: the CallScreen thesis holds, and gets stronger.
   defending *against* agents — it is hiring people to build agents
   that do security work safely.
 - **Identity is even bigger:** SpaceX (auth, MFA, identity lifecycle),
-  Meta (IAM), Databricks (RBAC/ABAC, SSO/MFA/SCIM). CallScreen's
+  Meta (IAM), Databricks (RBAC/ABAC, SSO/MFA/SCIM). Doorkeeper's
   per-agent identity is the right primitive; the next step is scoped,
   expiring, tenant-aware tokens, not just a static key.
 - **Supply chain / CI-CD is a distinct top lane:** Adobe (artifact
@@ -294,7 +294,7 @@ Verdict: the CallScreen thesis holds, and gets stronger.
   resume bullet for Palantir/Microsoft/Adobe audiences.
 - **Data / multi-tenant access:** Salesforce (multi-tenant SaaS),
   ServiceNow (instance hardening, misconfigurations), Databricks
-  (data platform security). A future CallScreen tool should be
+  (data platform security). A future Doorkeeper tool should be
   tenant-scoped, not just sandbox-scoped.
 - **Native depth still pays:** Microsoft (C/C++/Rust, fuzzing,
   reverse engineering, OS internals), Tesla (Rust/C++/Go), SpaceX
