@@ -1,4 +1,4 @@
-[![CI](https://github.com/juan-s001/Doorkeeper/actions/workflows/ci.yml/badge.svg)](https://github.com/juan-s001/Doorkeeper/actions/workflows/ci.yml)
+[![CI](https://github.com/juan-s001/Doorkeeper/actions/workflows/ci.yml/badge.svg)](https://github.com/juan-s001/Doorkeeper/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/doorkeeper.svg)](https://pypi.org/project/doorkeeper/) [![Python](https://img.shields.io/pypi/pyversions/doorkeeper.svg)](https://pypi.org/project/doorkeeper/)
 
 # Doorkeeper — AI agent security gateway for LLM tool use
 
@@ -73,7 +73,7 @@ no silent fourth option.
 | Requirement | Recommendation |
 | --- | --- |
 | Python | **3.10 or newer, 3.12 recommended** (developed and tested on Python 3.12.3). 3.9 and below will not work — the code uses `X \| None` type syntax and `Path.is_relative_to`, both 3.10+. |
-| Dependencies | **None.** Standard library only. No `pip install` step, no lockfile, no virtualenv required. |
+| Dependencies | **None.** Standard library only — no runtime dependencies, no lockfile, no virtualenv required. You still install the package itself with `pip install doorkeeper` (see below). |
 | OS | Anywhere Python 3.10+ runs — macOS, Linux, Windows (WSL recommended on Windows for the shell examples). |
 | Docker (optional) | Only if you want the container route below. Docker 20.10+ and Compose v2 are enough; the image is `python:3.12-slim`. |
 
@@ -89,6 +89,17 @@ If you see 3.9 or older, install a newer Python (from
 manager, e.g. `brew install python@3.12`) and re-run the check.
 Do not try to backport the code to 3.9 — it is not worth it for a
 stdlib-only project.
+
+### Install from PyPI (recommended)
+
+```sh
+pip install doorkeeper
+```
+
+Doorkeeper is published on PyPI at
+[https://pypi.org/project/doorkeeper/](https://pypi.org/project/doorkeeper/).
+It requires Python 3.10 or newer (3.12 recommended); Python 3.9
+will not work, and pip will refuse to install it on 3.9.
 
 ### Get the code
 
@@ -123,14 +134,18 @@ python3 -m doorkeeper.server
 ### Option 2: Install as a package (for using it as a library)
 
 ```sh
+pip install doorkeeper
+# or, from a clone, editable mode for development:
 pip install -e .
 ```
 
-This installs the `doorkeeper` package in editable mode from
-`pyproject.toml`, so you can `from doorkeeper.guard import Guard`
-from any script on that machine, and edits to the project folder
-are picked up immediately. There are still no runtime dependencies
-to resolve — the install is just registering the package.
+`pip install doorkeeper` installs the package from PyPI
+([https://pypi.org/project/doorkeeper/](https://pypi.org/project/doorkeeper/)),
+so you can `from doorkeeper.guard import Guard` from any script on
+that machine. `pip install -e .` does the same in editable mode from
+a clone, so edits to the project folder are picked up immediately.
+There are still no runtime dependencies to resolve — the install is
+just registering the package.
 
 Verify the install either way:
 
