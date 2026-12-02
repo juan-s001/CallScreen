@@ -2,7 +2,7 @@
 
 ## What was built
 
-`callscreen/classifier.py`: multinomial Naive Bayes (pure Python,
+`doorkeeper/classifier.py`: multinomial Naive Bayes (pure Python,
 stdlib only) over word unigrams + bigrams and character 4-grams of the
 normalised, squashed text — the char n-grams are what catch space-split
 and zero-width obfuscation after normalisation. Base64 blobs inside the

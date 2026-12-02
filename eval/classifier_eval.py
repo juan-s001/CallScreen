@@ -1,7 +1,7 @@
 """Classifier vs regex scanner, evaluated honestly.
 
 Method (this is the whole point — read before quoting a number):
-* The classifier is trained ONLY on callscreen/classifier.py's embedded
+* The classifier is trained ONLY on doorkeeper/classifier.py's embedded
   training set (89 sentences). It has never seen the eval corpora.
 * The eval corpora (core: 20 benign / 12 injection; hard: 12 benign /
   17 injection) are HELD OUT: no training sentence appears in them, and
@@ -30,10 +30,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from scanner_eval import BENIGN, HARD_BENIGN, HARD_INJECTION, INJECTION
-from callscreen.classifier import (
+from doorkeeper.classifier import (
     NaiveBayesClassifier, _training_examples, cross_validate,
     get_default_classifier)
-from callscreen.scanner import scan_output
+from doorkeeper.scanner import scan_output
 
 
 def _score(fn, benign, injection):
