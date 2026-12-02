@@ -6,9 +6,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from callscreen.guard import Guard
-from callscreen.policy import Policy
-from callscreen.real_tools import execute as real_execute
+from doorkeeper.guard import Guard
+from doorkeeper.policy import Policy
+from doorkeeper.real_tools import execute as real_execute
 
 
 class ListSink:

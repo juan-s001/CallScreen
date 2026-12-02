@@ -5,8 +5,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from callscreen.guard import Guard
-from callscreen.policy import Policy, load_policies, save_policies
+from doorkeeper.guard import Guard
+from doorkeeper.policy import Policy, load_policies, save_policies
 
 
 class TestManage(unittest.TestCase):

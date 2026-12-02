@@ -5,8 +5,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from callscreen.audit import AuditLog, SqliteAuditLog, make_audit_sink
-from callscreen.guard import Guard
+from doorkeeper.audit import AuditLog, SqliteAuditLog, make_audit_sink
+from doorkeeper.guard import Guard
 
 
 class ListSink:

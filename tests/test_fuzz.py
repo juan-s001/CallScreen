@@ -5,8 +5,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from callscreen.fuzz import run_fuzz
-from callscreen.guard import Guard
+from doorkeeper.fuzz import run_fuzz
+from doorkeeper.guard import Guard
 
 
 class TestFuzz(unittest.TestCase):
