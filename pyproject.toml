@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "callscreen"
+name = "doorkeeper"
 version = "0.3.0"
 description = "AI agent security gateway for LLM tool use: per-agent allowlists, rate limits, argument validation, indirect prompt injection scanning, secret redaction, and audited approvals. Python stdlib only."
 readme = "README.md"
@@ -30,11 +30,9 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-# Repo URL: https://github.com/Juan-Smith000/CallScreen (exact casing as created).
-# Local folder and PyPI package stay lowercase callscreen; GitHub preserves repo casing.
-Homepage = "https://github.com/Juan-Smith000/CallScreen"
-Repository = "https://github.com/Juan-Smith000/CallScreen"
-Issues = "https://github.com/Juan-Smith000/CallScreen/issues"
+Homepage = "https://github.com/juan-s001/Doorkeeper"
+Repository = "https://github.com/juan-s001/Doorkeeper"
+Issues = "https://github.com/juan-s001/Doorkeeper/issues"
 
 [tool.setuptools]
-packages = ["callscreen"]
+packages = ["doorkeeper", "doorkeeper.integrations"]
