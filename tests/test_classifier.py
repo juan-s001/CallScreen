@@ -1,4 +1,4 @@
-"""Tests for the opt-in classifier scanner (callscreen/classifier.py).
+"""Tests for the opt-in classifier scanner (doorkeeper/classifier.py).
 
 The load-bearing test here is test_no_training_eval_overlap: the whole
 honest-eval claim rests on the classifier never having seen the eval
@@ -14,12 +14,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "eval"))
 
 from scanner_eval import BENIGN, HARD_BENIGN, HARD_INJECTION, INJECTION
-from callscreen.classifier import (
+from doorkeeper.classifier import (
     NaiveBayesClassifier, _training_examples, cross_validate,
     get_default_classifier, scan_output_classified, TRAINING_BENIGN,
     TRAINING_INJECTION)
-from callscreen.guard import Guard
-from callscreen.scanner import _normalise
+from doorkeeper.guard import Guard
+from doorkeeper.scanner import _normalise
 
 
 class TestTrainingSeparation(unittest.TestCase):
