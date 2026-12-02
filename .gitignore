@@ -5,7 +5,7 @@ __pycache__/
 .venv/
 venv/
 
-# CallScreen runtime artifacts — never commit these
+# Doorkeeper runtime artifacts — never commit these
 audit.jsonl
 audit.db
 audit*.jsonl
