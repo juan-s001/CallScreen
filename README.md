@@ -26,10 +26,7 @@ Python tool-use allowlisting.
 
 **Docs:** [Installation](docs/installation.md) · [Quickstart](#quickstart--run-it-locally-in-under-a-minute) · [How to use](docs/usage.md) · [Configuration](docs/configuration.md) · [Templates](docs/templates.md) · [Examples](docs/examples.md) · [Admin UI](docs/admin-ui.md) · [Security](docs/security.md) · [Logs and tests](docs/logs-and-tests.md) · [FAQ](docs/faq.md) · [Limitations and roadmap](docs/limitations-and-roadmap.md)
 
-
-<!-- TODO: record docs/demo.gif from demo_block_injection.py, then uncomment the next line:
-![Doorkeeper demo](docs/demo.gif)
--->
+https://l.meta.ai/?u=https%3A%2F%2Fraw.githubusercontent.com%2Fjuan-s001%2FDoorkeeper%2Fv0.3.1%2Fdocs%2Fdemo.gif&h=AUCIfAyhzxnelzmcH1kPt2yG-zpQJGlwUU39DCNabaT-wdj4bee_h6tOdx6074OMoIxgM-3CgVBr_YzOsGj4qh_7OYCfYXmZB93qcVbOy-iF8Pe4BoA0gg
 
 ## Why this exists
 
